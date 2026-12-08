@@ -31,6 +31,6 @@ path(
     ),
     name="password_reset_complete"
 ),
-path("demo_login/", views.demo_login, name="demo_login")
+path("demo_login/", demo_login, name="demo_login")
 
 ]

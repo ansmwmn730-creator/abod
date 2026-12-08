@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib import message
+from django.contrib import messages
 from django.contrib.auth import login
 from apps.models import CustomUser
 from django.views.decorators.http import require_POST

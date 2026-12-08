@@ -2,12 +2,14 @@ asgiref==3.12.1
 build==1.6.1
 certifi==2026.11.20
 charset-normalizer==3.5.3
+cloudinary==1.47.0
 crispy-bootstrap5==2026.3
 dj-database-url==3.1.2
 Django==6.1
 django-allauth==65.19.1
 django-crispy-forms==2.7
 django-filter==26.1
+django-polls @ file:///storage/emulated/0/ameen/django-polls/dist/django_polls-0.1.tar.gz#sha256=151e1bc5bfc3789756b0b3d458b6d4dfc451f2b1082669c92bfbcac35332433c
 djangorestframework==3.18.1
 environs==15.2.0
 idna==3.21
@@ -20,10 +22,9 @@ Pygments==2.21.0
 pyproject_hooks==1.3.3
 python-dotenv==1.2.3
 requests==2.34.2
+six==1.17.0
 sqlparse==0.6.0
 stripe==17.1.0
 typing_extensions==4.16.0
 tzdata==2026.3
 urllib3==2.8.0
-gunicorn
-whitenoise

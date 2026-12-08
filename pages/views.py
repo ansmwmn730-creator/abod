@@ -25,16 +25,17 @@ class BookDetailView(DetailView):
 class AboutPageView(TemplateView) :
 	template_name = "about.html"
 	
-def book_create(request) :
-	if request.method == "POST" :
-		form = BookForm(request.POST, request.FILES)
-	
-		if form.is_valid() :
-			form.save()
-			return redirect("home")
-	else :
-		form = BookForm()
-		return render(request, "book_form.html", {"form": form})
+def book_create(request):
+    if request.method == "POST":
+        form = BookForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect("home")
+    else:
+        form = BookForm()
+
+    return render(request, "book_form.html", {"form": form})
 		
 
 class BookDeleteView(DeleteView) :

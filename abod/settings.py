@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "card",
     "orders",
     "payments",
+    "cloudinary",
 ]
 
 MIDDLEWARE = [

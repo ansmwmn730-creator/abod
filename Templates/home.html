@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Books Store - Home{% endblock title %}
+
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            Welcome to Our Store
+        </span>
+
+        <h1>
+            Discover Our Products
+            <br>
+            Find What You Love
+        </h1>
+
+        <p>
+            Explore our collection and discover products you'll love.
+        </p>
+
+        <a href="#products" class="hero-button">
+            Shop Now →
+        </a>
+
+    </div>
+
+    <div class="hero-decoration">
+        📚
+    </div>
+
+</section>
+
+
+<section class="products-section" id="products">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">Shop Easily</span>
+
+            <h2>Our Products</h2>
+
+            <p>Discover our latest available products</p>
+        </div>
+
+        <span class="products-count">
+            {{ books|length }} Products
+        </span>
+
+    </div>
+
+
+    <div class="book-list">
+
+        {% for book in books %}
+
+        <div class="book-item">
+
+            <div class="book-image-box">
+
+                {% if book.image %}
+
+                    <img src="{{ book.image.url }}"
+                         alt="{{ book.title }}"
+                         class="book-image">
+
+                {% else %}
+
+                    <div class="no-image">
+                        📦
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="book-info">
+
+                <h3>{{ book.title }}</h3>
+
+                <div class="book-price">
+                    ${{ book.price }}
+                </div>
+
+
+                <div class="product-buttons">
+
+                    <a href="{% url 'add_to_cart' book.id %}"
+   class="btn-buy" class="btn-buy">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="18"
+                             height="18"
+                             fill="currentColor"
+                             viewBox="0 0 16 16">
+
+                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.49-.402L1.61 2H.5a.5.5 0 0 1-.5-.5ZM5 12a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/>
+
+                        </svg>
+
+                        Buy
+
+                    </a>
+
+
+                    <a href="{% url 'book_detail' book.pk %}"
+                       class="btn-details">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="19"
+                             height="19"
+                             fill="currentColor"
+                             viewBox="0 0 16 16">
+
+                            <path d="M16 8s-3.5-5.5-8-5.5S0 8 0 8s3.5 5.5 8 5.5S16 8 16 8Z"/>
+
+                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/>
+
+                        </svg>
+
+                        Details
+
+                    </a>
+
+                </div>
+
+
+                {% if user.is_authenticated %}
+
+                    <form action="{% url 'book_delete' book.pk %}"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to delete this product?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete-button mt-2">
+                            Delete Product
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-products">
+
+            <div>🛍️</div>
+
+            <h3>No Products Available Yet</h3>
+
+            <p>Products will appear here once they are added.</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock content %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="aericle-entry">
+	<h2>{{ object.title }}</h2>
+	<p>by {{ object.author }} | {{ object.date }}</p>
+</div>
+{% if article.author.pk == request.user.pk %}
+	<p><a href="{% url 'article_edit' article.pk %}" class="btn btn-success ms-2">Edit</a>
+		<a href="{% url 'article_delete' article.pk %}" class="btn btn-danger ms-2">Delete</a></p>
+{% endif %}
+	<p>Back to<a href="{% url 'article_list' %}">All article</a></p>
+{% endblock content %}
+	

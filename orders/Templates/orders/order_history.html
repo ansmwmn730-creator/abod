@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders{% endblock title %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="mb-4">My Orders</h2>
+
+    {% for order in orders %}
+
+        <div class="card mb-4 p-3">
+
+            <h5>Order #{{ order.id }}</h5>
+
+            <p>
+                Date: {{ order.created_at|date:"Y-m-d" }}
+            </p>
+
+            <p>
+                Status: {{ order.get_status_display }}
+            </p>
+
+            <hr>
+            
+            <a href="{% url 'order_detail' order.id %}"
+   class="btn btn-primary">
+
+    View Details
+
+			</a>
+
+            {% for item in order.items.all %}
+
+                <div class="d-flex justify-content-between">
+
+                    <span>{{ item.book_title }}</span>
+
+                    <span>
+                        {{ item.quantity }} × ${{ item.price }}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+            <hr>
+
+            <h5>
+                Total: ${{ order.total_price }}
+            </h5>
+
+        </div>
+
+    {% empty %}
+
+        <p>You haven't placed any orders yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock content %}

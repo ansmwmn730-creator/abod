@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout{% endblock title %}
+
+{% block content %}
+
+<div class="container py-3">
+
+    <h2 class="mb-4">Checkout</h2>
+
+    <div class="row">
+
+        <div class="col-md-7">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-primary">
+                    Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="col-md-5">
+
+            <h4>Order Summary</h4>
+
+            {% for item in items %}
+
+                <div class="mb-3">
+
+                    <h6>{{ item.book.title }}</h6>
+
+                    <p>
+                        ${{ item.book.price }}
+                        × {{ item.quantity }}
+                    </p>
+
+                    <p>
+                        Subtotal:
+                        ${{ item.book.price|floatformat:2 }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+            <hr>
+
+            <h5>
+                Total: ${{ total|floatformat:2 }}
+            </h5>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

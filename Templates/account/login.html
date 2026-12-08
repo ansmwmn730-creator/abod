@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block title %}Log In{% endblock title %}
+
+{% block content %}
+{{ form.non_field_errors }}
+<div class="container mt-1 px-3">
+	<h1>Log In</h1>
+	<form method="post">{% csrf_token %}
+		{{ form.login|as_crispy_field }}
+		{{ form.password|as_crispy_field }}
+		<p>
+    <a href="{% url 'password_reset' %}">
+        Forgot your password?
+    </a>
+</p>
+		<button class="btn btn-success" type="submit"
+		value="{{ request.session.signup_email|default:'' }}">Log In</button>
+	</form>
+</div>
+
+{% endblock content %}

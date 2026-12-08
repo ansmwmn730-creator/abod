@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} - Books Store{% endblock title %}
+
+{% block content %}
+
+<div class="book-detail mt-2 p-3">
+
+    {% if book.image %}
+        <img src="{{ book.image.url }}"
+             alt="{{ book.title }}"
+             class="detail-image">
+    {% endif %}
+
+    <div class="detail-info">
+
+        <h1>{{ book.title }}</h1>
+
+        <div class="book-price">
+            ${{ book.price }}
+        </div>
+
+        <hr>
+
+        <h3>About this product</h3>
+
+        <p class="detail-description">
+            {{ book.description|default:"No description available." }}
+        </p>
+		<div class="text-center">
+    		<a href="{% url 'add_to_cart' book.id %}"
+       		class="buy-now-btn">
+        		<i class="bi bi-lightning-fill"></i>
+        		Buy Now
+    		</a>
+		</div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

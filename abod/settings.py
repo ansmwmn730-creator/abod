@@ -34,7 +34,11 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 #DEBUG = False
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "abod-vgqo.onrender.com",
+]
 
 
 # Application definition

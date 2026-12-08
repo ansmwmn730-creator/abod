@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.contrib import message
 from django.contrib.auth import login
 from apps.models import CustomUser
 from django.views.decorators.http import require_POST
@@ -29,5 +30,6 @@ def demo_login(request):
         user,
         backend="django.contrib.auth.backends.ModelBackend"
     )
+    messages.success(request, "You are logged in as a demo user.")
 
     return redirect("home")

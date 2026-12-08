@@ -9,7 +9,6 @@ Django==6.1
 django-allauth==65.19.1
 django-crispy-forms==2.7
 django-filter==26.1
-django-polls @ file:///storage/emulated/0/ameen/django-polls/dist/django_polls-0.1.tar.gz#sha256=151e1bc5bfc3789756b0b3d458b6d4dfc451f2b1082669c92bfbcac35332433c
 djangorestframework==3.18.1
 environs==15.2.0
 idna==3.21

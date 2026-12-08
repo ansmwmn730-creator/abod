@@ -9,7 +9,7 @@ class BookForm(forms.ModelForm) :
     min_value=0,
     initial=None,
     widget=forms.NumberInput(attrs={
-        'placeholder': 'Enter stock',
+        'placeholder': '0',
     })
 )
 	class Meta :

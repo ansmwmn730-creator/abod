@@ -1130,3 +1130,12 @@ to {
 .buy-now-btn:active {
     transform: scale(0.97);
 }
+
+input[name="stock"]:placeholder-shown {
+    background-color: transparent;
+}
+
+input[name="stock"]:not(:placeholder-shown) {
+    background-color: #fff;
+    border-color: #198754;
+}

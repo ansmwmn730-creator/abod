@@ -101,7 +101,8 @@ DATABASES = {
     "default": dj_database_url.config(
         default="postgres://U0_a294:@127.0.0.1:5432/anas",
         conn_max_age=600,
-        ssl_require=not DEBUG,
+        ssl_require=False,
+        conn_health_checks=True
     )
 }
 

@@ -1,5 +1,5 @@
 from django.urls import path, reverse, reverse_lazy
-from .views import SignUpView
+from .views import SignUpView, demo_login
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
@@ -31,5 +31,6 @@ path(
     ),
     name="password_reset_complete"
 ),
+path("demo_login/", views.demo_login, name="demo_login")
 
 ]

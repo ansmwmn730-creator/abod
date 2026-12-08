@@ -15,10 +15,26 @@
     <a href="{% url 'password_reset' %}">
         Forgot your password?
     </a>
-</p>
-		<button class="btn btn-success" type="submit"
-		value="{{ request.session.signup_email|default:'' }}">Log In</button>
+		</p>
+		<button class="btn btn-success w-100 py-2" type="submit">
+    Log In
+</button>
 	</form>
+	<div class="text-center mt-4">
+
+    	<div class="text-muted mb-3">
+        	Or try our demo account
+    	</div>
+
+    	<form method="POST" action="{% url 'demo_login' %}">
+        	{% csrf_token %}
+
+        	<button type="submit" class="btn btn-success w-100 py-2">
+            🚀 Try Demo Account
+       	 </button>
+    	</form>
+
+	</div>
 </div>
 
 {% endblock content %}

@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 import os
 import dj_database_url
+import cloudinary
 
 from pathlib import Path
 from environs import Env
@@ -61,6 +62,7 @@ INSTALLED_APPS = [
     "orders",
     "payments",
     "cloudinary",
+	"cloudinary_storage","
 ]
 
 MIDDLEWARE = [
@@ -122,6 +124,14 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/

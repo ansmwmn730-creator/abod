@@ -62,7 +62,7 @@ INSTALLED_APPS = [
     "orders",
     "payments",
     "cloudinary",
-	"cloudinary_storage","
+	"cloudinary_storage",
 ]
 
 MIDDLEWARE = [

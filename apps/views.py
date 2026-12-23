@@ -21,15 +21,26 @@ class SignUpView(CreateView):
 
         return response
 
-@require_POST        
+@require_POST
 def demo_login(request):
-    user = CustomUser.objects.get(username="demo_user")
+    user, created = CustomUser.objects.	get_or_create(
+        username="demo_user",
+        defaults={
+            "email": "demo@example.com",
+            "is_active": True,
+        }
+    )
+
+    if created:
+        user.set_unusable_password()
+        user.save()
 
     login(
         request,
         user,
         backend="django.contrib.auth.backends.ModelBackend"
     )
+
     messages.success(request, "You are logged in as a demo user.")
 
     return redirect("home")

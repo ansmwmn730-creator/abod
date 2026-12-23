@@ -11,7 +11,6 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 import os
 import dj_database_url
-import cloudinary
 
 from pathlib import Path
 from environs import Env
@@ -20,6 +19,8 @@ from dotenv import load_dotenv
 env = Env()
 env.read_env()
 load_dotenv()
+
+import cloudinary
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -246,7 +247,7 @@ LOGGING = {
 
         "django.server": {
             "handlers": ["console"],
-            "level": "ERROR",
+            "level": "INFO",
             "propagate": False,
         },
     },
